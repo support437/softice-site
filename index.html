@@ -454,7 +454,7 @@
       line-height: 1.55;
     }
 
-    #support {
+    #about, #apps, #support {
       scroll-margin-top: 110px;
     }
 
@@ -483,6 +483,10 @@
 
     .footer a { display: block; }
     .footer a:hover { color: var(--orange); }
+    .footer > div { min-width: 0; }
+    .footer a { overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #9b3b0e; outline-offset: 4px; }
+    .footer .brand { display: inline-flex; min-width: 0; }
 
     .copyright {
       grid-column: 1 / -1;
@@ -611,6 +615,8 @@
     }
 
     .footer { grid-template-columns: 1fr; }
+
+      #about, #apps, #support { scroll-margin-top: 220px; }
 
       .section-header {
         align-items: start;
@@ -776,9 +782,7 @@
     <div>
       <h3>Support</h3>
       <a href="mailto:support@softiceinnovationslabs.com" data-track="contact_click" data-track-location="footer_support" data-track-title="Email Support">Email Support</a>
-      <a href="/support">Help Center</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
+      <a href="https://softice-privacy.pages.dev/" data-track="legal_center_click" data-track-location="footer_support" data-track-title="Cozy Tales Legal &amp; Policy Center">Cozy Tales Legal &amp; Policy Center</a>
     </div>
 
     <div>
@@ -1032,12 +1036,16 @@
       }
 
       function getSessionId() {
-        let sessionId = sessionStorage.getItem("softice_session_id");
-        if (!sessionId) {
-          sessionId = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
-          sessionStorage.setItem("softice_session_id", sessionId);
+        try {
+          let sessionId = sessionStorage.getItem("softice_session_id");
+          if (!sessionId) {
+            sessionId = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+            sessionStorage.setItem("softice_session_id", sessionId);
+          }
+          return sessionId;
+        } catch (error) {
+          return undefined;
         }
-        return sessionId;
       }
 
       function commonParams() {
@@ -1047,7 +1055,7 @@
           page_title: document.title,
           referrer: document.referrer || "direct",
           device_type: getDeviceType(),
-          session_id: getSessionId(),
+          softice_session_id: getSessionId(),
           page_name: "softice_company_homepage",
           page_type: "app_portfolio_hub",
           hub_name: "Softice Main App Hub"
@@ -1130,6 +1138,7 @@
         }
       });
 
+      if ("IntersectionObserver" in window) {
       const trackedSections = new Set();
       const sectionObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -1170,6 +1179,8 @@
       document.querySelectorAll("[data-app-card]").forEach(function (card) {
         appObserver.observe(card);
       });
+
+      }
 
       const scrollMilestones = [25, 50, 75, 90, 100];
       const reachedMilestones = new Set();
