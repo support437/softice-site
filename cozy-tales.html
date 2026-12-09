@@ -1117,6 +1117,17 @@
 .published-story strong { padding:0; border:0; background:transparent; font-size:22px; line-height:1.2; }
 .published-story p { color:#e7ddff; line-height:1.55; margin:12px 0 0; }
 @media(max-width:760px) { .story-grid { grid-template-columns:1fr; } .published-story { min-height:145px; padding:22px; } }
+/* Keep support links and calls to action usable at narrow widths. */
+.support-box { min-width: 0; overflow-wrap: anywhere; }
+.notify-box { min-width: 0; }
+.notify-box .primary-btn { margin-top: 16px; max-width: 100%; white-space: normal; text-align: center; }
+.social-icons { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  section[id], #main-content { scroll-margin-top: 175px; }
+  .final-cta .primary-btn { max-width: 100%; white-space: normal; text-align: center; }
+  .floating-play { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@
 <!-- IMPORTANT: This HTML does not configure server redirects. Verify each internal route serves unique content or returns a true 404. Configure /cozy- -> /cozy-tales as a 301 on the hosting platform. -->
 <a aria-label="Get Cozy Tales on Google Play" class="floating-play" data-track="play_click" data-track-location="floating_google_play" data-track-title="Floating Google Play" href="https://play.google.com/store/apps/details?id=com.softiceinnovationslabs.bedtimestorybooks">
 <span aria-hidden="true" class="play-icon">
-<svg aria-hidden="true" role="img" viewbox="0 0 64 64">
+<svg aria-hidden="true" role="img" viewBox="0 0 64 64">
 <path d="M12 8 L39 32 L12 56 Z" fill="#1a73e8"></path>
 <path d="M39 32 L50 22 C53 25 55 28 55 32 C55 36 53 39 50 42 Z" fill="#fbbc04"></path>
 <path d="M12 8 L50 22 L39 32 Z" fill="#34a853"></path>
@@ -1150,7 +1161,7 @@
 <section class="hero" data-section-track="cozy_hero" id="about">
 <picture>
 <source height="1400" media="(max-width: 760px)" srcset="/images/cozy-tales/cozy-tales-hero-mobile.webp" width="900"/>
-<source height="1100" media="(max-width: 1180px)" srcset="/images/cozy-tales/cozy-tales-hero-tablet.webp" width="1400"/>
+<source height="1100" media="(min-width: 761px) and (max-width: 1180px)" srcset="/images/cozy-tales/cozy-tales-hero-tablet.webp" width="1400"/>
 <img alt="Cozy Tales bedtime stories app with children reading under a starry bedroom night scene" class="hero-bg" decoding="async" fetchpriority="high" height="1080" src="/images/cozy-tales/cozy-tales-hero-desktop.webp" width="1920"/>
 </picture>
 <div class="hero-content">
@@ -1158,7 +1169,7 @@
 <a class="primary-btn" data-track="play_click" data-track-location="hero" data-track-title="Get Cozy Tales on Google Play" href="https://play.google.com/store/apps/details?id=com.softiceinnovationslabs.bedtimestorybooks">
             Get Cozy Tales on Google Play
             <span aria-hidden="true" class="play-icon">
-<svg aria-hidden="true" role="img" viewbox="0 0 64 64">
+<svg aria-hidden="true" role="img" viewBox="0 0 64 64">
 <path d="M12 8 L39 32 L12 56 Z" fill="#1a73e8"></path>
 <path d="M39 32 L50 22 C53 25 55 28 55 32 C55 36 53 39 50 42 Z" fill="#fbbc04"></path>
 <path d="M12 8 L50 22 L39 32 Z" fill="#34a853"></path>
@@ -1405,8 +1416,9 @@
 <div class="support-box">
 <h3>Support</h3>
 <a data-track="contact_click" data-track-location="footer" data-track-title="Support Email" href="mailto:support@softiceinnovationslabs.com">support@softiceinnovationslabs.com</a>
-<a data-track="footer_link_click" data-track-location="footer" data-track-title="Privacy Policy" href="/privacy-policy">Privacy Policy</a>
-<a data-track="footer_link_click" data-track-location="footer" data-track-title="Terms" href="/terms">Terms</a>
+<a data-track="footer_link_click" data-track-location="footer" data-track-title="Privacy Policy" href="https://softice-privacy.pages.dev/privacy">Privacy Policy</a>
+<a data-track="footer_link_click" data-track-location="footer" data-track-title="Legal &amp; Policy Center" href="https://softice-privacy.pages.dev/">Legal &amp; Policy Center</a>
+<a data-track="footer_link_click" data-track-location="footer" data-track-title="Terms" href="https://softice-privacy.pages.dev/terms">Terms of Service</a>
 <a data-track="footer_link_click" data-track-location="footer" data-track-title="Softice Homepage" href="/">Softice Innovations Labs</a>
 </div>
 </div>
@@ -1457,7 +1469,9 @@
 <div class="support-box">
 <h3>Support</h3>
 <a data-track="contact_click" data-track-location="softice_social_section" data-track-title="Support Email" href="mailto:support@softiceinnovationslabs.com">support@softiceinnovationslabs.com</a>
-<a data-track="footer_link_click" data-track-location="softice_social_section" data-track-title="Privacy Policy" href="/privacy-policy">Privacy Policy</a>
+<a data-track="footer_link_click" data-track-location="softice_social_section" data-track-title="Privacy Policy" href="https://softice-privacy.pages.dev/privacy">Privacy Policy</a>
+<a data-track="footer_link_click" data-track-location="softice_social_section" data-track-title="Terms" href="https://softice-privacy.pages.dev/terms">Terms of Service</a>
+<a data-track="footer_link_click" data-track-location="softice_social_section" data-track-title="Legal &amp; Policy Center" href="https://softice-privacy.pages.dev/">Legal &amp; Policy Center</a>
 <a data-track="softice_hub_click" data-track-location="softice_social_section" data-track-title="Softice Homepage" href="/">Softice Innovations Labs</a>
 </div>
 </div>
@@ -1468,7 +1482,7 @@
 <a class="primary-btn" data-track="play_click" data-track-location="final_cta" data-track-title="Final CTA Google Play" href="https://play.google.com/store/apps/details?id=com.softiceinnovationslabs.bedtimestorybooks">
         Get Cozy Tales on Google Play
         <span aria-hidden="true" class="play-icon">
-<svg aria-hidden="true" role="img" viewbox="0 0 64 64">
+<svg aria-hidden="true" role="img" viewBox="0 0 64 64">
 <path d="M12 8 L39 32 L12 56 Z" fill="#1a73e8"></path>
 <path d="M39 32 L50 22 C53 25 55 28 55 32 C55 36 53 39 50 42 Z" fill="#fbbc04"></path>
 <path d="M12 8 L50 22 L39 32 Z" fill="#34a853"></path>
